@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #6fe7dd, #b3cde0);
+            text-align: center;
+            padding: 50px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            width: 300px;
+            margin: 20px auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+        button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Weather App</h1>
+    <input type="text" id="city" placeholder="Enter city">
+    <button onclick="getWeather()">Get Weather</button>
+
+    <div class="card">
+        <h2 id="cityName">--</h2>
+        <p id="description">--</p>
+        <h3 id="temperature">-- °C</h3>
+    </div>
+
+    <script>
+        async function getWeather() {
+            const city = document.getElementById("city").value;
+            if (!city) return alert("Enter a city name");
+            
+            try {
+                const response = await fetch(`http://localhost:8080/api/weather/${city}`);
+                const data = await response.json();
+
+                document.getElementById("cityName").innerText = data.city;
+                document.getElementById("description").innerText = data.description;
+                document.getElementById("temperature").innerText = data.temperature + " °C";
+            } catch (error) {
+                alert("Error fetching weather data");
+                console.error(error);
+            }
+        }
+    </script>
+
+</body>
+</html>
